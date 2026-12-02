@@ -92,4 +92,5 @@ for i in range(131):
 
 n = (26501365-65)//131
 total = (n**2+n)*(corners_even+corners_odd)+(n**2)*center_even+(n**2+2*n+1)*center_odd-n
+# i think the -n is input specific. If it doesnt work for you, remove it or try 2n. Depends on if outer diamond shape is reachable at 65 steps 
 print(total)
