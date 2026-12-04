@@ -1,3 +1,5 @@
+from sympy import *
+
 file = open("input.txt","r")
 lines = file.read().split("\n")
 # Part 1
@@ -28,3 +30,21 @@ for i in range(len(lines)):
                     ((x3 < Px and x4 > x3) or (x3 > Px and x4 < x3)):
                     total += 1
 print(total)
+
+# Part 2
+x, y, z, vx, vy, vz, t1, t2, t3 = symbols('x y z vx vy vz t1 t2 t3')
+eq1 = Eq(x + t1 * vx, locations[0][0] + t1 * speeds[0][0])
+eq2 = Eq(y + t1 * vy, locations[0][1] + t1 * speeds[0][1])
+eq3 = Eq(z + t1 * vz, locations[0][2] + t1 * speeds[0][2])
+eq4 = Eq(x + t2 * vx, locations[1][0] + t2 * speeds[1][0])
+eq5 = Eq(y + t2 * vy, locations[1][1] + t2 * speeds[1][1])
+eq6 = Eq(z + t2 * vz, locations[1][2] + t2 * speeds[1][2])
+eq7 = Eq(x + t3 * vx, locations[2][0] + t3 * speeds[2][0])
+eq8 = Eq(y + t3 * vy, locations[2][1] + t3 * speeds[2][1])
+eq9 = Eq(z + t3 * vz, locations[2][2] + t3 * speeds[2][2])
+solution = solve(
+    [eq1, eq2, eq3, eq4, eq5, eq6, eq7, eq8, eq9],
+    (x, y, z, vx, vy, vz, t1, t2, t3),
+    dict=True
+)
+print(solution[0][x]+solution[0][y]+solution[0][z])
